@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PsychologyTi</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css"> <!-- Подключение нового CSS файла -->
+    <style>
+        .user-initial {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            background-color: #007bff;
+            color: white;
+            border-radius: 50%;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-right: 8px;
+        }
+        .nav-link.user-profile {
+            display: flex;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar navbar-expand-lg navbar-light bg-light">
+        <a class="navbar-brand" href="index.html">PsychologyTi</a>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item">
+                    <a class="nav-link active" href="index.html">Главная страница</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="lessons.html">Уроки</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="broadcasts.html">Трансляции</a>
+                </li>
+            </ul>
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                     <a class="nav-link user-profile" href="user.html">
+                        <div class="user-initial" id="userInitial"></div>
+                        <span id="userNameDisplay">Имя пользователя</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link logout" href="php/logout.php">Выйти</a>
+                </li>
+            </ul>
+        </div>
+    </header>
+    <main class="container flex-grow-1 d-flex flex-column">
+        <!-- Основной текстовый блок с изображением -->
+        <div class="text-block">
+            <img src="images/111.jpg" alt="Картинка, представляющая психолога" id="moving-image">
+             <p class="no-copy">Я практикующий психолог. Имею высшее гуманитарное образование. Среднее профессиональное медицинское образование.</p>
+            <p class="no-copy">Сертифицированный специалист «Международной школы волновой психогенетики и коучинга» по программе «Волновая психогенетика». Лайф-коуч по практикам клинической психологии. Международный онлайн-консультант. Лайф-коуч по психосоматике. Лайф-коуч по детской и семейной терапии. Лайф-коуч по психокоррекции детей и подростков. Лайф-коуч по коррекции психоэнергетической системы человека.</p>
+            <p class="no-copy">Лайф-коуч по построению и сохранению отношений. Отлично владею тета-психогенетической методикой Писарьковых "Королевский замок". Нутрициолог, консультант по сохранению здоровья. Провела более 2000 индивидуальных консультаций и более 2500 групповых консультаций.</p>
+        </div>
+    </main>
+    <footer class="footer bg-light text-center">
+        <div class="container">
+            <a href="#" class="mx-2"><i class="fab fa-vk"></i>Вконтакте</a>
+            <a href="#" class="mx-2"><i class="fab fa-discord"></i> Discord</a>
+            <a href="#" class="mx-2"><i class="fab fa-skype"></i>Skype</a>
+            <a href="#" class="mx-2"><i class="fas fa-phone"></i> +7-999-999-99-99</a>
+            <p class="mt-3">© 2024 Bebejsh</p>
+        </div>
+    </footer>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Sample user name for demonstration
+            var userName = 'Имя пользователя'; // This should be dynamically fetched from user data
+            var firstInitial = userName.charAt(0);
+            $('#userInitial').text(firstInitial);
+            $('#userNameDisplay').text(userName);
+        });
+    </script>
+</body>
+</html>

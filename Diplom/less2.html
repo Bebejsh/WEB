@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Уроки</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css"> <!-- Подключение нового CSS файла -->
+    <style>
+/* Sidebar Styles */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 70px; /* Отступ сверху для учета верхней шапки */
+    height: calc(100% - 70px); /* Высота минус высота шапки */
+    width: 200px;
+    background: #f0f6ff; /* Приглушенный голубой фон */
+    color: #333; /* Темный цвет текста */
+    padding: 10px;
+    transform: translateX(-180px);
+    transition: transform 0.3s ease;
+    overflow-y: auto; /* Добавлено для вертикальной прокрутки */
+    border-right: 1px solid #ccc; /* Граница справа для отделения от контента */
+    font-family: Arial, sans-serif; /* Шрифт */
+}
+
+.sidebar:hover {
+    transform: translateX(0);
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    margin: 5px 0;
+    padding: 5px;
+    border-radius: 5px;
+}
+
+.sidebar ul li a {
+    color: #555; /* Темно-серый цвет текста */
+    text-decoration: none;
+    display: block;
+    transition: color 0.3s ease;
+    font-weight: bold; /* Жирный шрифт */
+  
+}
+
+.sidebar ul li a:hover {
+    color: #007bff; /* Синий цвет текста при наведении */
+    background: rgba(0, 123, 255, 0.1); /* Светлый фон при наведении */
+    border: 1px solid #007bff; /* Обводка синего цвета при наведении */
+}
+
+.sidebar ul li a.active {
+    color: #333; /* Белый цвет текста для активного пункта */
+    background-color: #34dae3; /* Синий фон для активного пункта */
+    border: 2px solid #007bff; /* Усиленная обводка синего цвета */
+    padding: 4px 10px; /* Дополнительный внутренний отступ для выделения */
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2); /* Тень для создания выделения */
+}
+
+/* Стили для полосы прокрутки */
+.sidebar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background-color: #007bff; /* Синий цвет */
+    border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background-color: #f0f6ff; /* Цвет фона боковой панели */
+}
+
+
+    </style>
+</head>
+<body>
+    <header class="navbar navbar-expand-lg navbar-light bg-light">
+        <a class="navbar-brand" href="index.html">PsychologyTi</a>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Главная страница</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="lessons.html">Уроки</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="broadcasts.html">Трансляции</a></li>
+            </ul>
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="user.html">
+                        <img src="images/123.jpg" alt="User Photo" class="rounded-circle" width="30" height="30"> Имя пользователя
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link logout" href="php/logout.php">Выйти</a>
+                </li>
+            </ul>
+        </div>
+    </header>
+    <div class="sidebar">
+        <ul>
+            <li><a href="less1.html">Первый урок</a></li>
+            <li><a href="less2.html" class="active">Второй урок</a></li>
+            <li><a href="less3.html">Третий урок</a></li>
+            <li><a href="less4.html">Четвертый урок</a></li>
+            <li><a href="less5.html">Пятый урок</a></li>
+            <li><a href="less6.html">Шестой урок</a></li>
+            <li><a href="less7.html">Седьмой урок</a></li> 
+           
+           
+        </ul>
+    </div>
+    <main class="container">
+        <h1>Уроки</h1>
+        <p>Здесь вы можете найти список уроков.</p>
+        <!-- Дополнительный контент уроков -->
+    </main>
+    <footer class="footer bg-light text-center">
+        <div class="container">
+            <a href="#" class="mx-2"><i class="fab fa-vk"></i>Тут пока пусто</a>
+            <a href="#" class="mx-2"><i class="fab fa-discord"></i> Тут пока пусто</a>
+            <a href="#" class="mx-2"><i class="fab fa-skype"></i>Тут пока пусто</a>
+            <a href="#" class="mx-2"><i class="fas fa-phone"></i> +7-999-999-99-99</a>
+            <p class="mt-3">© 2024 Bebejsh</p>
+        </div>
+    </footer>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

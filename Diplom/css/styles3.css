@@ -1,0 +1,65 @@
+/* css2.css */
+
+/* Общие стили для всех страниц */
+body {
+    font-family: 'Roboto', sans-serif;
+}
+
+.text-container {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.text-container h2 {
+    margin-bottom: 60px;
+    font-size: 2.2rem;
+    color: #333;
+    text-shadow: 2px 5px 2px rgba(144, 238, 144, 0.2);
+}
+
+.centered-text {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #222;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+
+.audio-container {
+    margin-top: 100px;
+    text-align: center;
+}
+
+audio {
+    width: 100%;
+    max-width: 600px;
+    margin: 30px auto 60px auto;
+    display: block;
+}
+
+/* Disable download button in audio player */
+audio::-webkit-media-controls-enclosure {
+    overflow: hidden;
+}
+
+audio::-webkit-media-controls-panel {
+    width: calc(100% + 30px);
+    margin-left: -15px;
+}
+
+audio::-webkit-media-controls-download-button,
+audio::-moz-user-select,
+audio::-moz-media-controls-download-button {
+    display: none; /* Запрещает отображение кнопки скачивания в Chrome, Safari и Firefox */
+}
+
+audio::-internal-media-controls-download-button,
+audio::-ms-media-controls-download {
+    display: none; /* Запрещает отображение кнопки скачивания в Safari и Internet Explorer */
+}
+
+audio::-ms-media-controls,
+audio::-ms-media-controls-panel {
+    display: none; /* Запрещает отображение кнопки скачивания в Internet Explorer */
+}

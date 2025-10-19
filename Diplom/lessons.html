@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Уроки</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css"> <!-- Подключение нового CSS файла -->
+    <link rel="stylesheet" href="css/styles3.css"> <!-- Подключение нового CSS файла -->
+    <style>
+        .highlight, .highlight2 {
+            font-size: 1.8em;
+            color: #3000e6;
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            background-color: #f0f8ff;
+            border-radius: 10px;
+        }
+        .highlight2 {
+            font-size: 1.8em;
+            color: #2111e2;
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            background-color: #f0f8ff;
+            border-radius: 10px;
+        }
+        .message {
+            color: #00AA00;
+            text-align: center;
+            font-size: 1.5em;
+            margin-top: 200px;
+            padding: 15px;
+            background-color: #e6ffe6;
+            border-radius: 20px;
+        }
+        .vertical-text {
+            position: absolute;
+            top: 100px; /* Adjust based on your needs */
+            margin-left: 15px;
+            width: 50px;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #0082b0;
+        }
+        .user-initial {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            background-color: #007bff;
+            color: white;
+            border-radius: 50%;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-right: 8px;
+        }
+        .nav-link.user-profile {
+            display: flex;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar navbar-expand-lg navbar-light bg-light">
+        <a class="navbar-brand" href="index.html">PsychologyTi</a>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Главная страница</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="lessons.html">Уроки</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="broadcasts.html">Трансляции</a></li>
+            </ul>
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    <a class="nav-link user-profile" href="user.html">
+                        <div class="user-initial" id="userInitial"></div>
+                        <span id="userNameDisplay">Имя пользователя</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link logout" href="php/logout.php">Выйти</a>
+                </li>
+            </ul>
+        </div>
+    </header>
+    <div class="vertical-text">Панель с уроками</div>
+    <div class="sidebar">
+        <ul>
+            <li><a href="less1.html">1: Дерево отношений</a></li>
+            <li><a href="less3.html">2: Генетический код предков</a></li>
+            <li><a href="less4.html">3: Защитные механизмы</a></li>
+            <li><a href="less5.html">4: Управление эмоциями</a></li>
+            <li><a href="less6.html">5: Прощение обид</a></li>
+            <li><a href="less7.html">6: От тревоги к спокойствию</a></li>
+        </ul>
+    </div>
+    <main class="container">
+        <p class="highlight">Настоятельно рекомендуем выполнение уроков в соответствии с указаниями вашего руководителя.</p> 
+        <p class="highlight2">Все доступные уроки вы найдете на панели в левой части экрана.</p>
+        <p class="message">Всего хорошего</p>  
+    </main>
+    <footer class="footer bg-light text-center">
+        <div class="container">
+            <a href="#" class="mx-2"><i class="fab fa-vk"></i>Вконтакте</a>
+            <a href="#" class="mx-2"><i class="fab fa-discord"></i> Discord</a>
+            <a href="#" class="mx-2"><i class="fab fa-skype"></i>Skype</a>
+            <a href="#" class="mx-2"><i class="fas fa-phone"></i> +7-999-999-99-99</a>
+            <p class="mt-3">© 2024 Bebejsh</p>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Пример имени пользователя для демонстрации
+            var userName = 'Имя пользователя'; // Это значение должно быть получено динамически из данных пользователя
+
+            if (userName && userName.length > 0) {
+                var firstInitial = userName.charAt(0).toUpperCase();
+
+                document.getElementById('userInitial').textContent = firstInitial;
+                document.getElementById('userNameDisplay').textContent = userName;
+            } else {
+                console.error("User name is invalid"); // Для отладки
+            }
+        });
+    </script>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>

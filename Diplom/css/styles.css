@@ -1,0 +1,306 @@
+/* Global Styles */
+body {
+    background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+    color: #333;
+    font-family: 'Arial', sans-serif;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header Styles */
+header {
+    border-bottom: 2px solid #dee2e6;
+    margin-bottom: 20px;
+}
+
+/* Navbar Styles */
+.navbar-nav .nav-item .nav-link {
+    font-weight: bold;
+    color: #007bff;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+    border: 1px solid #dee2e6;
+    margin: 2px 10px;
+    padding: 8px 12px;
+    border-radius: 5px;
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.navbar-nav .nav-item .nav-link.active {
+    color: #0056b3 !important;
+    background-color: rgba(100, 149, 237, 0.3);
+    border-bottom: 2px solid #0056b3;
+}
+
+.navbar-nav .nav-item .nav-link:hover {
+    color: #0056b3;
+    background-color: rgba(138, 43, 226, 0.2);
+}
+
+.navbar-nav .nav-item .nav-link.logout:hover {
+    border-color: red;
+    background-color: rgba(255, 0, 0, 0.7);
+    color: white;
+}
+/* Sidebar Styles */
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 70px; /* Отступ сверху для учета верхней шапки */
+    height: calc(100% - 70px); /* Высота минус высота шапки */
+    width: 200px;
+    background: #f0f6ff; /* Приглушенный голубой фон */
+    color: #333; /* Темный цвет текста */
+    padding: 10px;
+    transform: translateX(-180px);
+    transition: transform 0.3s ease;
+    overflow-y: auto; /* Вертикальная прокрутка */
+    border-right: 1px solid #ccc; /* Граница справа для отделения от контента */
+    font-family: Arial, sans-serif; /* Шрифт */
+}
+
+.sidebar:hover {
+    transform: translateX(0);
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    margin: 5px 0;
+    padding: 5px;
+    border-radius: 5px;
+    border: 1px solid #333; /* Темная обводка */
+}
+
+.sidebar ul li a {
+    color: #555; /* Темно-серый цвет текста */
+    text-decoration: none;
+    display: block;
+    transition: color 0.3s ease;
+    font-weight: bold; /* Жирный шрифт */
+}
+
+.sidebar ul li a:hover {
+    color: #007bff; /* Синий цвет текста при наведении */
+    background: rgba(0, 123, 255, 0.1); /* Светлый фон при наведении */
+    border: 1px solid #007bff; /* Обводка синего цвета при наведении */
+}
+
+.sidebar ul li a.active {
+    color: #333; /* Темный цвет текста для активного пункта */
+    background-color: #34dae3; /* Светло-голубой фон для активного пункта */
+    border: 2px solid #007bff; /* Усиленная обводка синего цвета */
+    padding: 4px 10px; /* Дополнительный внутренний отступ для выделения */
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2); /* Тень для создания выделения */
+}
+
+/* Стили для полосы прокрутки */
+.sidebar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background-color: #007bff; /* Синий цвет */
+    border-radius: 10px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background-color: #f0f6ff; /* Цвет фона боковой панели */
+}
+
+/* Text Block Styles */
+.text-block {
+    background: linear-gradient(135deg, #e2e8f0, #f1f5f9);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.text-block img {
+    max-width: 75%;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.text-block p {
+    margin: 10px 0;
+    font-size: 1.1em;
+    line-height: 1.6;
+}
+
+/* Stream Styles */
+.stream-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+    margin-top: 20px;
+}
+
+.stream-frame {
+    width: 80%;
+    height: 0;
+    padding-bottom: 45%;
+    position: relative;
+}
+
+.stream-frame iframe,
+.stream-frame .no-stream-message {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.stream-frame .no-stream-message {
+    display: flex;
+    font-size: 24px;
+    color: #555;
+}
+
+/* Footer Styles */
+footer {
+    margin-top: auto;
+    padding-top: 5px;
+    padding-bottom: 2px;
+    font-size: 0.9em;
+}
+
+.footer a {
+    color: #007bff;
+    margin: 0 10px;
+}
+
+.footer a:hover {
+    text-decoration: none;
+    color: #0056b3;
+}
+
+/* Profile Styles */
+.profile-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-top: 20px;
+    border: 1px solid #dee2e6;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    background: white;
+}
+
+.profile-container .profile-image {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-right: 20px;
+}
+
+.profile-container .profile-image img {
+    max-width: 80%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.profile-container .profile-details {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.profile-container .profile-details input[type="text"],
+.profile-container .profile-details input[type="password"] {
+    width: 100%;
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #dee2e6;
+}
+
+.profile-container .profile-details input[type="email"] {
+    background-color: #e9ecef;
+    border-radius: 5px;
+    border: 1px solid #dee2e6;
+    padding: 10px;
+    width: 100%;
+    margin: 10px 0;
+}
+
+.profile-container .profile-details .email-info {
+    display: flex;
+    align-items: center;
+}
+
+.profile-container .profile-details .email-info .fa-info-circle {
+    margin-left: 10px;
+}
+
+.profile-container .profile-password {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.profile-container .profile-password input[type="password"] {
+    width: 100%;
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #dee2e6;
+}
+
+.save-button {
+    align-self: center;
+    padding: 10px 20px;
+    border-radius: 5px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    font-size: 1em;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+    margin-top: 20px;
+}
+
+.save-button:hover {
+    background-color: #0056b3;
+    transform: scale(1.05);
+}
+
+/* Tooltip */
+[data-toggle="tooltip"] {
+    position: relative;
+    display: inline-block;
+    border-bottom: 1px dotted black;
+    cursor: help;
+}
+
+#moving-image {
+    transition: transform 0.1s ease-out;
+}
+.no-copy {
+    -webkit-user-select: none; /* Safari */
+    -moz-user-select: none;    /* Firefox */
+    -ms-user-select: none;     /* Internet Explorer/Edge */
+    user-select: none;         /* Non-prefixed version, currently supported by Chrome, Edge, Opera and Firefox */
+}

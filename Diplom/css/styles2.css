@@ -1,0 +1,138 @@
+  body {
+            background-color: #f5f7fa; /* Нежный светло-голубой */
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            border-bottom: 2px solid #dee2e6;
+            margin-bottom: 20px;
+        }
+
+        .navbar-nav .nav-item .nav-link {
+            border: 1px solid #dee2e6;
+            margin: 2px 10px; /* Увеличиваем расстояние между пунктами меню */
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s; /* Плавные переходы для hover */
+        }
+
+        .navbar-nav .nav-item .nav-link.active {
+            background-color: rgba(100, 149, 237, 0.3); /* Светло-синий, слегка прозрачный */
+        }
+
+        .navbar-nav .nav-item .nav-link:hover {
+            background-color: rgba(138, 43, 226, 0.2); /* Светло-фиолетовый при наведении */
+        }
+
+        .navbar-nav .nav-item .nav-link.logout:hover {
+            border-color: red;
+            background-color: rgba(255, 0, 0, 0.7); /* Ярко-красный фон, слегка прозрачный */
+            color: white; /* Цвет текста на красном фоне */
+        }
+
+        footer {
+            margin-top: auto;
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+
+        /* Стили для профиля */
+        .profile-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-top: 20px;
+            border: 1px solid #dee2e6;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            background: white;
+        }
+
+        .profile-container .profile-image {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-right: 20px;
+        }
+
+        .profile-container .profile-image img {
+            max-width: 80%;
+            height: auto;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .profile-container .profile-details {
+            flex: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-container .profile-details input[type="text"],
+        .profile-container .profile-details input[type="password"] {
+            width: 100%;
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #dee2e6;
+        }
+
+        .profile-container .profile-details input[type="email"] {
+            background-color: #e9ecef;
+            border-radius: 5px;
+            border: 1px solid #dee2e6;
+            padding: 10px;
+            width: 100%;
+            margin: 10px 0;
+        }
+
+        .profile-container .profile-details .email-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .profile-container .profile-details .email-info .fa-info-circle {
+            margin-left: 10px;
+        }
+
+        .profile-container .profile-password {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .profile-container .profile-password input[type="password"] {
+            width: 100%;
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+            border: 1px solid #dee2e6;
+        }
+
+        .save-button {
+            display: block;
+            margin: 140px auto 20px;
+            padding: 15px 30px;
+            background-color: #32cd32; /* Мягкий зеленый цвет */
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+
+        .save-button:hover {
+            background-color: #28a745;
+        }
+
+        .save-button:active {
+            transform: scale(0.95);
+        }

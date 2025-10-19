@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Трансляция</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css"> <!-- Подключение нового CSS файла -->
+    <style>
+        #toggleModal {
+            position: absolute;
+            left: 5%; 
+            padding: 5px 10px; 
+            font-size: 12px;
+            background-color: #6c757d; 
+            color: white;
+            border: none;
+            z-index: 1000; /* Поверх всего контента */
+        }
+        #toggleModal:hover {
+            background-color: #5a6268; 
+        }
+        .modal-content {
+            text-align: left;
+        }
+        .is-invalid {
+            border-color: #dc3545;
+        }
+        .invalid-feedback {
+            display: none;
+            color: #dc3545;
+        }
+        .is-invalid + .invalid-feedback {
+            display: block;
+        }
+        .user-initial {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            background-color: #007bff;
+            color: white;
+            border-radius: 50%;
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-right: 8px;
+        }
+        .nav-link.user-profile {
+            display: flex;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+    <header class="navbar navbar-expand-lg navbar-light bg-light">
+        <a class="navbar-brand" href="index.html">PsychologyTi</a>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Главная страница</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="lessons.html">Уроки</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="broadcasts.html">Трансляции</a>
+                </li>
+            </ul>
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    <a class="nav-link user-profile" href="user.html">
+                        <div class="user-initial" id="userInitial"></div>
+                        <span id="userNameDisplay">Имя пользователя</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link logout" href="php/logout.php">Выйти</a>
+                </li>
+            </ul>
+        </div>
+    </header>
+    <main class="container flex-grow-1 d-flex flex-column position-relative">
+        <!-- Кнопка для открытия модального окна -->
+        <button class="btn" id="toggleModal">Открыть вставку</button>
+        <!-- Модальное окно для ввода ссылки на трансляцию -->
+        <div class="modal fade" id="streamModal" tabindex="-1" aria-labelledby="streamModalLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="streamModalLabel">Ссылка на вашу трансляцию</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="form-group">
+                            <label for="streamUrl">Введите URL трансляции</label>
+                            <input type="text" class="form-control" id="streamUrl" placeholder="Введите URL трансляции">
+                            <div class="invalid-feedback" id="invalidUrlMessage">Проверьте правильность ссылки</div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Закрыть вставку</button>
+                        <button type="button" class="btn btn-primary" id="setStreamUrl">Установить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="stream-container mt-3">
+            <div class="stream-frame">
+                <iframe id="liveStream" src="#" frameborder="0" allowfullscreen></iframe>
+                <div class="no-stream-message" id="noStreamMessage">
+                    Трансляция сейчас не доступна, узнавайте у вашего преподавателя.
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer bg-light text-center">
+        <div class="container">
+           <a href="#" class="mx-2"><i class="fab fa-vk"></i>Вконтакте</a>
+            <a href="#" class="mx-2"><i class="fab fa-discord"></i> Discord</a>
+            <a href="#" class="mx-2"><i class="fab fa-skype"></i>Skype</a>
+            <a href="#" class="mx-2"><i class="fas fa-phone"></i> +7-999-999-99-99</a>
+            <p class="mt-3">© 2024 Bebejsh</p>
+        </div>
+    </footer>
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script>
+        document.getElementById('toggleModal').addEventListener('click', function() {
+            $('#streamModal').modal('toggle');
+        });
+
+        document.getElementById('setStreamUrl').addEventListener('click', function() {
+            let streamUrl = document.getElementById('streamUrl').value;
+            const liveStream = document.getElementById('liveStream');
+            const noStreamMessage = document.getElementById('noStreamMessage');
+            const invalidUrlMessage = document.getElementById('invalidUrlMessage');
+
+            // Проверяем, является ли это ссылка на YouTube и преобразуем её
+            const youtubeMatch = streamUrl.match(/(?:https?:\/\/)?(?:www\.)?youtube\.com\/watch\?v=([a-zA-Z0-9_-]+)/);
+            if (youtubeMatch) {
+                streamUrl = `https://www.youtube.com/embed/${youtubeMatch[1]}`;
+                document.getElementById('streamUrl').classList.remove('is-invalid');
+                invalidUrlMessage.style.display = 'none';
+            } else {
+                // Показываем сообщение об ошибке, если ссылка не соответствует формату YouTube
+                document.getElementById('streamUrl').classList.add('is-invalid');
+                invalidUrlMessage.style.display = 'block';
+                return;
+            }
+
+            if (streamUrl) {
+                liveStream.src = streamUrl;
+                liveStream.style.display = 'block';
+                noStreamMessage.style.display = 'none';
+            } else {
+                liveStream.style.display = 'none';
+                noStreamMessage.style.display = 'flex';
+            }
+
+            // Закрытие модального окна
+            $('#streamModal').modal('hide');
+        });
+
+        document.getElementById('liveStream').addEventListener('error', function() {
+            document.getElementById('liveStream').style.display = 'none';
+            document.getElementById('noStreamMessage').style.display = 'flex';
+        });
+
+        $(document).ready(function() {
+            // Sample user name for demonstration
+            var userName = 'Имя пользователя'; // This should be dynamically fetched from user data
+            var firstInitial = userName.charAt(0);
+            $('#userInitial').text(firstInitial);
+            $('#userNameDisplay').text(userName);
+        });
+    </script>
+</body>
+</html>

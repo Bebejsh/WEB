@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Уроки</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap"> <!-- Подключение Google Fonts -->
+    <link rel="stylesheet" href="css/styles.css"> <!-- Подключение основного CSS файла -->
+    <link rel="stylesheet" href="css/styles3.css"> <!-- Подключение нового CSS файла -->
+    <style>
+        
+.square-text {
+    display: inline-block;
+    width: 100%;
+    max-width: 900px;
+    padding: 40px;
+    border: 1px solid #ddd;
+    border-radius: 21px;
+    background-color: #f2f5ff;
+    text-align: center;
+    line-height: 1.6;
+    color: #222;
+    font-size: 1.1rem;
+    font-family: 'Roboto', sans-serif;
+    user-select: none; /* Запрещает выделение текста */
+}
+/* Header Styles */
+header {
+    border-bottom: 2px solid #dee2e6;
+    margin-bottom: 20px; font-family: 'Arial', sans-serif;
+}
+ .user-initial {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 30px;
+        height: 30px;
+        background-color: #007bff;
+        color: white;
+        border-radius: 50%;
+        font-size: 14px;
+        font-weight: bold;
+        text-transform: uppercase;
+        margin-right: 8px;
+    }
+    .nav-link.user-profile {
+        display: flex;
+        align-items: center;
+    }
+    </style>
+</head>
+<body>
+    <header class="navbar navbar-expand-lg navbar-light bg-light">
+        <a class="navbar-brand" href="index.html">PsychologyTi</a>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav mr-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Главная страница</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="lessons.html">Уроки</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="broadcasts.html">Трансляции</a></li>
+            </ul>
+            <ul class="navbar-nav ml-auto">
+               <li class="nav-item">
+                    <a class="nav-link user-profile" href="user.html">
+                     <div class="user-initial" id="userInitial"></div>
+                      <span id="userNameDisplay">Имя пользователя</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link logout" href="php/logout.php">Выйти</a>
+                </li>
+            </ul>
+        </div>
+    </header>
+    <div class="sidebar">
+        <ul>
+           <li><a href="less1.html" >1:Дерево отношений</a></li>
+            <li><a href="less3.html" >2:Генетический код предков</a></li>
+            <li><a href="less4.html">3:Защитные механизмы</a></li>
+            <li><a href="less5.html"class="active">4:Управление эмоциями</a></li>
+            <li><a href="less6.html">5:Прощение обид</a></li>
+            <li><a href="less7.html">6:От тревоги к спокойствию</a></li>
+        </ul>
+    </div>    
+    <main class="container">
+        <div class="text-container">
+            <h2>Урок 4:«Управление эмоциями»</h2>
+            <div class="square-text">
+                <p> Эмоции сопровождают нас везде.Это своего рода сигнальная система организма. 
+С их помощью мы адаптируемся, принимаем решения, действуем.С нами каждый день случаются приключения, большие и маленькие,
+ хорошие и неприятные.</p>
+                <p>Внутренний барометр- эмоции, чутко реагирует на них, помогая изменить жизнь к лучшему.Но иногда кажется
+, будто трудности возникают специально, чтобы свести нас с ума.Эмоции зашкаливают, лишая способности трезво мыслить.И это отражается и на наших отношениях с партнером.</p>
+                <p>Что же делать, чтобы взять себя в руки?Как контролировать свои эмоции?Поговорим о том, что мешает вам это делать?</p>
+            </div>
+        </div>
+        <div class="audio-container">
+           <audio controls controlsList="nodownload">
+    <source src="music/4.mp3" type="audio/mpeg">
+    Ваш браузер не поддерживает аудио элемент.
+</audio>
+
+        </div>
+    </main>
+    <footer class="footer bg-light text-center">
+        <div class="container">
+            <a href="#" class="mx-2"><i class="fab fa-vk"></i>Вконтакте</a>
+            <a href="#" class="mx-2"><i class="fab fa-discord"></i> Discord</a>
+            <a href="#" class="mx-2"><i class="fab fa-skype"></i>Skype</a>
+            <a href="#" class="mx-2"><i class="fas fa-phone"></i> +7-999-999-99-99</a>
+            <p class="mt-3">© 2024 Bebejsh</p>
+        </div>
+    </footer>
+     <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.9.3/dist/umd/popper.min.js"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', (event) => {
+        // Sample user name for demonstration
+        var userName = 'Имя пользователя'; // This should be dynamically fetched from user data
+        var firstInitial = userName.charAt(0);
+        document.getElementById('userInitial').textContent = firstInitial;
+        document.getElementById('userNameDisplay').textContent = userName;
+
+        const elementsToProtect = document.querySelectorAll('.text-container, .square-text');
+        elementsToProtect.forEach(element => {
+            element.oncopy = (e) => {
+                e.preventDefault();
+                return false;
+            };
+        });
+    });
+</script>
+</body>
+</html>
